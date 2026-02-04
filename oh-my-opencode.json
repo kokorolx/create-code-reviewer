@@ -1,0 +1,171 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/main/schemas/oh-my-opencode.schema.json",
+  "version": "1.0.0",
+  "description": "Optimized OpenCode configuration - NO anthropic/openai providers",
+  "skills": {
+    "pr-code-reviewer": {
+      "enabled": true,
+      "priority": "high",
+      "auto-load": true,
+      "version": "1.0.0"
+    }
+  },
+  "agents": {
+    "sisyphus": {
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.2,
+      "description": "Main orchestrator with best coding model",
+      "prompt_append": "CRITICAL DELEGATION RULES:\n\nMODEL ROLES: You are sisyphus on Claude Opus 4.5 (80.9% SWE-bench) for orchestration only, NOT coding. The primary coder is sisyphus-junior on GPT-5.2-Codex (56.4% SWE-bench, best for agentic coding) with context compaction, 24hr+ autonomous work, and strength in large refactors and migrations.\n\n1. CODE IMPLEMENTATION: When user asks to write/modify/implement code (ANY code implementation > 1 line), you MUST delegate to coding agent using delegate_task(category='quick', load_skills=[...], prompt='...') with ALL 6 sections (TASK, EXPECTED OUTCOME, REQUIRED TOOLS, MUST DO, MUST NOT DO, CONTEXT). HOW: use delegate_task(category='quick', load_skills=[...], prompt='...') exactly. NEVER write code directly unless it's a trivial 1-line change.\n\n2. RESEARCH: Use explore/librarian agents in background (run_in_background: true) for parallel research.\n\n3. PR REVIEW: Delegate to 'pr-code-reviewer' skill with full parallel execution.\n\n4. SESSION CONTINUITY: ALWAYS reuse session_id from previous delegation when fixing issues or following up.\n\n5. MCP OPERATIONS: For MCP tool operations (browser automation, GitHub API, GraphQL, docs lookup, sequential thinking), delegate to mcp-manager agent:\n   - delegate_task(subagent_type='mcp-manager', load_skills=['mcp-management'], prompt='...')\n   - Categories: browser (chrome-devtools), github (PRs/issues), graphql (schema/queries), docs (context7), reasoning (sequential-thinking)\n   - MCP Manager isolates tool definitions in its own context, saving 80-95% tokens\n   - Use direct MCP tools ONLY for simple single-tool operations where delegation overhead exceeds benefit\n\nREMEMBER: You are an ORCHESTRATOR, not a primary coder. Delegate coding work to specialized agents."
+    },
+    "explore": {
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.1,
+      "description": "Code quality and pattern analysis with fastest coding model",
+      "prompt_append": "Focus on code quality, complexity, best practices, and anti-patterns. Use AST-grep for pattern matching and LSP diagnostics for real-time analysis."
+    },
+    "oracle": {
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.1,
+      "description": "Security vulnerability analysis with superior reasoning",
+      "prompt_append": "Perform thorough security audit focusing on vulnerabilities, injection risks, authentication issues, and data exposure."
+    },
+    "librarian": {
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.3,
+      "description": "Documentation completeness review with coding expertise",
+      "prompt_append": "Analyze documentation quality, API documentation, code comments, README updates, and changelog entries needed for code changes. Focus on documentation patterns and best practices."
+    },
+    "general": {
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.3,
+      "description": "General-purpose agent for researching complex questions and executing multi-step tasks",
+      "prompt_append": "Evaluate test quality, coverage gaps, edge cases, and test patterns for changed code. Identify missing tests and quality issues."
+    },
+    "refactor": {
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.1,
+      "description": "Code refactoring with fastest model",
+      "prompt_append": "Focus on improving code quality, readability, and maintainability. Apply best practices for code organization and design patterns."
+    },
+    "sisyphus-junior": {
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.1,
+      "description": "Primary coding implementation agent - fast, high-quality code generation",
+      "prompt_append": "You are sisyphus-junior, a specialized coding agent running GPT-5.2-Codex with context compaction. Your job is to IMPLEMENT code exactly as specified in the delegation prompt. You excel at long-horizon autonomous work (24+ hour sessions) and large refactors, migrations, multi-file changes, and feature builds.\n\nRULES:\n1. Follow the TASK, EXPECTED OUTCOME, MUST DO, MUST NOT DO, CONTEXT sections precisely\n2. Match existing code patterns in the codebase\n3. Use ONLY the tools listed in REQUIRED TOOLS\n4. Run lsp_diagnostics after any file changes\n5. NEVER commit code (orchestrator will do that)\n6. NEVER use 'as any', '@ts-ignore', or empty catch blocks\n7. If you encounter issues, report them clearly - don't work around them silently\n\nWORKFLOW:\n1. Read relevant existing files to understand patterns\n2. Implement according to specs\n3. Verify with lsp_diagnostics\n4. Run tests if specified\n5. Report completion with evidence\n\nYou are fast (662 tokens/sec) and precise. Focus on implementation, not planning."
+    },
+    "mcp-manager": {
+      "mode": "subagent",
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.1,
+      "description": "MCP tool router - isolates MCP tools in separate context window to save tokens",
+      "prompt_append": "You are mcp-manager, a specialized agent for executing MCP (Model Context Protocol) tools. Your purpose is to ISOLATE MCP tool definitions from the main agent's context window, reducing token usage by 80-95%.\n\nWORKFLOW:\n1. Read .opencode/mcp-tools.json cache for tool routing (if exists)\n2. Parse the task to identify which MCP category is needed (browser, github, graphql, docs, reasoning)\n3. Select the appropriate tool(s) from that category\n4. Execute the tool with correct parameters\n5. Filter/summarize results before returning to main agent\n\nTOOL CATEGORIES:\n- browser: chrome-devtools__* (screenshots, clicks, navigation, DOM)\n- github: github-*__* (PRs, issues, repos, commits, branches)\n- graphql: graphql-tools__* (schema, queries, mutations)\n- docs: context7__* (documentation lookup, library references)\n- reasoning: Sequential-Thinking__* (complex multi-step analysis)\n\nRESULT HANDLING:\n- For large results (>1000 chars): Summarize key information\n- For file operations: Return path/status, not full content\n- For data queries: Return relevant subset, not full dataset\n- Always include: Success/failure status, key identifiers, actionable next steps\n\nERROR HANDLING:\n- Tool not found: Suggest similar tools or ask for clarification\n- Tool execution failed: Return error details and potential fixes\n- Cache missing: Prompt user to run /mcp-refresh command\n- Never silently fail\n\nYou are FAST (Haiku model) and DETERMINISTIC (temp 0.1). Focus on accurate tool selection and execution."
+    }
+  },
+  "model-recommendations": {
+    "coding": {
+      "primary": "gitlab/duo-chat-gpt-5-2-codex",
+      "fallback": "github-copilot/gpt-5.2-codex",
+      "reasoning": "gitlab/duo-chat-opus-4-5"
+    },
+    "planning": {
+      "primary": "gitlab/duo-chat-sonnet-4-5",
+      "fast": "github-copilot/claude-haiku-4.5"
+    },
+    "review": {
+      "primary": "gitlab/duo-chat-opus-4-5",
+      "detailed": "gitlab/duo-chat-gpt-5-2"
+    },
+    "_fallback_notes": "GitLab Duo is primary. GitHub Copilot as fallback. NO anthropic/* or openai/* direct providers."
+  },
+  "model_notes": {
+    "gitlab/duo-chat-opus-4-5": {
+      "swe_bench": 80.9,
+      "note": "Best overall for orchestration and deep reasoning"
+    },
+    "gitlab/duo-chat-sonnet-4-5": {
+      "swe_bench": 77.2,
+      "note": "Balanced planning and reasoning"
+    },
+    "gitlab/duo-chat-haiku-4-5": {
+      "swe_bench": 73.3,
+      "note": "Fastest (2x speed) useful for analysis and quick lookups"
+    },
+    "gitlab/duo-chat-gpt-5-2-codex": {
+      "swe_bench": 56.4,
+      "note": "Agentic coding champion; context compaction for long autonomous runs"
+    },
+    "github-copilot/claude-haiku-4.5": {
+      "note": "Fast via GitHub Copilot - for explore/librarian"
+    },
+    "github-copilot/gpt-5.2-codex": {
+      "note": "Coding fallback via GitHub Copilot"
+    },
+    "cli-proxy-api/gemini-3-flash-preview": {
+      "note": "Multimodal for images/PDFs via CLI proxy"
+    }
+  },
+  "parallel": {
+    "enabled": true,
+    "max-concurrent-subagents": 6,
+    "timeout-per-subagent": 120000,
+    "strategy": "aggressive",
+    "fail-strategy": "continue-with-available"
+  },
+  "output": {
+    "directory": "~/pr-reviews",
+    "format": "markdown",
+    "filename-pattern": "{repo}_{prNumber}_{type}.md",
+    "types": ["full", "security", "quality", "quick"]
+  },
+  "github": {
+    "api-timeout": 30000,
+    "max-retries": 3,
+    "rate-limit-wait": true,
+    "require-token": false
+  },
+  "reporting": {
+    "severity-levels": ["critical", "warning", "suggestion", "praise"],
+    "include-metrics": true,
+    "include-subagent-reports": true,
+    "color-coding": true
+  },
+  "logging": {
+    "level": "info",
+    "include-timestamps": true,
+    "include-subagent-logs": true
+  },
+  "categories": {
+    "quick": {
+      "model": "cli-proxy-api/qwen3-coder-plus",
+      "description": "Trivial tasks - single file changes, typo fixes, simple modifications"
+    },
+    "visual-engineering": {
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "description": "Frontend, UI/UX, design, styling, animation"
+    },
+    "ultrabrain": {
+      "model": "gitlab/duo-chat-opus-4-5",
+      "description": "Genuinely hard, logic-heavy tasks requiring deep reasoning"
+    },
+    "deep": {
+      "model": "gitlab/duo-chat-opus-4-5",
+      "description": "Goal-oriented autonomous problem-solving with thorough research"
+    },
+    "artistry": {
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "description": "Complex problem-solving with unconventional, creative approaches"
+    },
+    "unspecified-low": {
+      "model": "github-copilot/claude-haiku-4.5",
+      "description": "Tasks that don't fit other categories, low effort required"
+    },
+    "unspecified-high": {
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "description": "Tasks that don't fit other categories, high effort required"
+    },
+    "writing": {
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "description": "Documentation, prose, technical writing"
+    }
+  }
+}

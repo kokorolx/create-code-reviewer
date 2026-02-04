@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^1.0.0",
+    "@ai-sdk/provider": "^3.0.5",
+    "@opencode-ai/plugin": "1.1.49"
+  }
+}

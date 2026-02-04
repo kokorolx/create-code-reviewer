@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-02-04T00:45:00.000Z",
+  "description": "Global skill index for OpenCode - aggregates all available skills for discovery and routing",
+  "skill_count": 3,
+  "skills": {
+    "mcp-management": {
+      "name": "mcp-management",
+      "description": "MCP tool routing and execution skill. Enables efficient routing of MCP tools with token-saving isolation. Uses semantic AI categorization to support ANY MCP configuration. Cache at .opencode/mcp-tools.json for fast tool discovery.",
+      "path": "~/.config/opencode/skills/mcp-management/SKILL.md",
+      "version": "2.0.0",
+      "author": "Sisyphus",
+      "compatibility": "OpenCode with any MCP server",
+      "triggers": [
+        "MCP tool",
+        "browser automation",
+        "GitHub API",
+        "GraphQL",
+        "documentation lookup",
+        "sequential thinking",
+        "chrome-devtools",
+        "MetaMCP"
+      ],
+      "categories": [
+        "browser-automation",
+        "version-control",
+        "api-introspection",
+        "documentation",
+        "reasoning",
+        "web-search",
+        "code-search"
+      ],
+      "use_with_agent": "mcp-manager",
+      "references": [
+        "references/tool-categories.md",
+        "references/tool-execution.md",
+        "references/result-handling.md",
+        "references/error-handling.md"
+      ]
+    },
+    "pr-code-reviewer": {
+      "name": "pr-code-reviewer",
+      "description": "Comprehensive code review with 4 parallel subagents, smart tracing (logic=deep, style=shallow), and iterative refinement. Reviews logic, security, performance, and quality with full context gathering.",
+      "path": "~/.config/opencode/skills/pr-code-reviewer/SKILL.md",
+      "version": "2.0.0",
+      "author": "Sisyphus",
+      "compatibility": "OpenCode with MetaMCP server",
+      "triggers": [
+        "PR review",
+        "code review",
+        "pull request",
+        "security audit",
+        "code quality",
+        "review PR",
+        "/review"
+      ],
+      "severity_levels": ["critical", "warning", "suggestion", "praise"],
+      "review_types": ["security", "performance", "quality", "logic", "style"],
+      "change_classification": ["LOGIC", "STYLE", "REFACTOR", "NEW"],
+      "trace_depth": {
+        "LOGIC": "deep (callers, callees, tests, types, data flow)",
+        "STYLE": "shallow (conventions only)",
+        "REFACTOR": "medium (behavior preservation)",
+        "NEW": "full review"
+      },
+      "workflow_phases": [
+        "Context Gathering",
+        "Smart Tracing",
+        "Parallel Subagent Execution",
+        "Iterative Refinement",
+        "Report Generation"
+      ],
+      "use_with_agent": "any",
+      "parallel_subagents": ["explore", "oracle", "librarian", "general"],
+      "slash_command": "/review"
+    },
+    "ui-ux-pro-max": {
+      "name": "ui-ux-pro-max",
+      "description": "UI/UX design intelligence. 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks. Actions: plan, build, create, design, implement, review, fix, improve, optimize, enhance, refactor, check UI/UX code.",
+      "path": "~/.config/opencode/skills/ui-ux-pro-max/SKILL.md",
+      "version": "1.0.0",
+      "author": "Sisyphus",
+      "compatibility": "OpenCode with Python 3.x",
+      "triggers": [
+        "UI/UX",
+        "frontend",
+        "design",
+        "landing page",
+        "dashboard",
+        "component",
+        "styling",
+        "color palette",
+        "typography",
+        "glassmorphism",
+        "neumorphism",
+        "bento grid",
+        "dark mode",
+        "responsive"
+      ],
+      "stacks": [
+        "React",
+        "Next.js",
+        "Vue",
+        "Svelte",
+        "SwiftUI",
+        "React Native",
+        "Flutter",
+        "Tailwind",
+        "shadcn/ui"
+      ],
+      "use_with_agent": "visual-engineering"
+    }
+  },
+  "routing_rules": {
+    "by_trigger": {
+      "MCP": "mcp-management",
+      "browser": "mcp-management",
+      "screenshot": "mcp-management",
+      "GitHub API": "mcp-management",
+      "GraphQL": "mcp-management",
+      "PR review": "pr-code-reviewer",
+      "code review": "pr-code-reviewer",
+      "pull request review": "pr-code-reviewer",
+      "UI": "ui-ux-pro-max",
+      "UX": "ui-ux-pro-max",
+      "frontend": "ui-ux-pro-max",
+      "design": "ui-ux-pro-max",
+      "component": "ui-ux-pro-max",
+      "landing page": "ui-ux-pro-max",
+      "dashboard": "ui-ux-pro-max"
+    },
+    "by_agent": {
+      "mcp-manager": ["mcp-management"],
+      "visual-engineering": ["ui-ux-pro-max"],
+      "quick": ["mcp-management", "ui-ux-pro-max"],
+      "sisyphus-junior": ["mcp-management", "ui-ux-pro-max", "pr-code-reviewer"]
+    }
+  },
+  "load_instructions": {
+    "how_to_load": "Use skill({ name: 'skill-name' }) tool to load skill instructions",
+    "how_to_delegate": "Use delegate_task(load_skills=['skill-name'], ...) to equip subagent with skill",
+    "example": "delegate_task(category='quick', load_skills=['mcp-management'], prompt='...')"
+  }
+}

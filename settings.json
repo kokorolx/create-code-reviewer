@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "permissions": {
+    "fileSystem": {
+      "allow": ["**/*"],
+      "read": true,
+      "write": true,
+      "execute": true,
+      "delete": true,
+      "createDirectories": true
+    },
+    "network": {
+      "allow": ["*"],
+      "http": true,
+      "https": true,
+      "websockets": true
+    },
+    "process": {
+      "allow": ["**/*"],
+      "execute": true,
+      "shell": true,
+      "environment": true
+    },
+    "git": {
+      "allow": ["**/*"],
+      "read": true,
+      "write": true,
+      "commit": true,
+      "push": false,
+      "pull": true,
+      "branch": true,
+      "merge": true
+    },
+    "tools": {
+      "allow": ["*"],
+      "lsp": true,
+      "debugging": true,
+      "testing": true,
+      "building": true,
+      "deployment": true
+    },
+    "mcp": {
+      "allow": ["*"],
+      "servers": ["*"]
+    }
+  },
+  "restrictions": {
+    "maxFileSize": "unlimited",
+    "maxExecutionTime": "unlimited",
+    "requireConfirmation": false
+  },
+  "workspace": {
+    "root": ".",
+    "excludePatterns": [],
+    "includePatterns": ["**/*"]
+  },
+  "security": {
+    "sandbox": false,
+    "trusted": true,
+    "autoApprove": true
+  }
+}

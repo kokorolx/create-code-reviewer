@@ -1,0 +1,325 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "gitlab/duo-chat-opus-4-5",
+  "agent": {
+    "plan": {
+      "mode": "primary",
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.2,
+      "description": "Planning and analysis without making changes"
+    },
+    "build": {
+      "mode": "primary",
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.1,
+      "description": "Default primary agent with all tools enabled"
+    },
+    "explore": {
+      "mode": "subagent",
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.1,
+      "description": "Code quality and pattern analysis with fastest coding model"
+    },
+    "general": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.3,
+      "description": "General-purpose agent for researching complex questions and executing multi-step tasks"
+    },
+    "oracle": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.1,
+      "description": "Security vulnerability analysis with superior reasoning"
+    },
+    "librarian": {
+      "mode": "subagent",
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.3,
+      "description": "Documentation completeness review with coding expertise"
+    },
+    "sisyphus-junior": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.1,
+      "description": "Primary coding implementation agent - fast, high-quality code generation"
+    },
+    "refactor": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.1,
+      "description": "Code refactoring with fastest model"
+    },
+    "mcp-manager": {
+      "mode": "subagent",
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.1,
+      "description": "MCP tool router - isolates MCP tools in separate context window to save tokens"
+    },
+    "multimodal-looker": {
+      "mode": "subagent",
+      "model": "cli-proxy-api/gemini-3-flash-preview",
+      "temperature": 0.2,
+      "description": "Analyze media files (PDFs, images, diagrams) that require interpretation beyond raw text"
+    },
+    "visual-engineering": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.2,
+      "description": "Frontend, UI/UX, design, styling, animation"
+    },
+    "ultrabrain": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.1,
+      "description": "Genuinely hard, logic-heavy tasks requiring deep reasoning"
+    },
+    "deep": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.1,
+      "description": "Goal-oriented autonomous problem-solving with thorough research"
+    },
+    "artistry": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.5,
+      "description": "Complex problem-solving with unconventional, creative approaches"
+    },
+    "quick": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-gpt-5-2-codex",
+      "temperature": 0.1,
+      "description": "Trivial tasks - single file changes, typo fixes, simple modifications"
+    },
+    "unspecified-low": {
+      "mode": "subagent",
+      "model": "github-copilot/claude-haiku-4.5",
+      "temperature": 0.2,
+      "description": "Tasks that don't fit other categories, low effort required"
+    },
+    "unspecified-high": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.2,
+      "description": "Tasks that don't fit other categories, high effort required"
+    },
+    "writing": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.4,
+      "description": "Documentation, prose, technical writing"
+    },
+    "metis": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.1,
+      "description": "Pre-planning consultant that analyzes requests to identify hidden intentions and ambiguities"
+    },
+    "momus": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-opus-4-5",
+      "temperature": 0.1,
+      "description": "Expert reviewer for evaluating work plans against rigorous clarity and completeness standards"
+    },
+    "prometheus": {
+      "mode": "subagent",
+      "model": "gitlab/duo-chat-sonnet-4-5",
+      "temperature": 0.2,
+      "description": "Plan agent for creating structured work plans"
+    }
+  },
+  "permission": {
+    "skill": {
+      "*": "allow",
+      "mcp-management": "allow",
+      "pr-code-reviewer": "allow",
+      "ui-ux-pro-max": "allow"
+    },
+    "*": "allow",
+    "doom_loop": "ask",
+    "external_directory": "ask",
+    "read": {
+      "*.env": "deny",
+      "*": "allow"
+    }
+  },
+  "provider": {
+    "google": {
+      "models": {
+        "antigravity-gemini-3-pro": {
+          "name": "Gemini 3 Pro (Antigravity)",
+          "limit": { "context": 1048576, "output": 65535 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          },
+          "variants": {
+            "low": { "thinkingLevel": "low" },
+            "high": { "thinkingLevel": "high" }
+          }
+        },
+        "antigravity-gemini-3-flash": {
+          "name": "Gemini 3 Flash (Antigravity)",
+          "limit": { "context": 1048576, "output": 65536 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          },
+          "variants": {
+            "minimal": { "thinkingLevel": "minimal" },
+            "low": { "thinkingLevel": "low" },
+            "medium": { "thinkingLevel": "medium" },
+            "high": { "thinkingLevel": "high" }
+          }
+        },
+        "antigravity-claude-sonnet-4-5": {
+          "name": "Claude Sonnet 4.5 (Antigravity)",
+          "limit": { "context": 200000, "output": 64000 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        },
+        "antigravity-claude-sonnet-4-5-thinking": {
+          "name": "Claude Sonnet 4.5 Thinking (Antigravity)",
+          "limit": { "context": 200000, "output": 64000 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          },
+          "variants": {
+            "low": { "thinkingConfig": { "thinkingBudget": 8192 } },
+            "max": { "thinkingConfig": { "thinkingBudget": 32768 } }
+          }
+        },
+        "antigravity-claude-opus-4-5-thinking": {
+          "name": "Claude Opus 4.5 Thinking (Antigravity)",
+          "limit": { "context": 200000, "output": 64000 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          },
+          "variants": {
+            "low": { "thinkingConfig": { "thinkingBudget": 8192 } },
+            "max": { "thinkingConfig": { "thinkingBudget": 32768 } }
+          }
+        },
+        "gemini-2.5-flash": {
+          "name": "Gemini 2.5 Flash (Gemini CLI)",
+          "limit": { "context": 1048576, "output": 65536 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        },
+        "gemini-2.5-pro": {
+          "name": "Gemini 2.5 Pro (Gemini CLI)",
+          "limit": { "context": 1048576, "output": 65536 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        },
+        "gemini-3-flash-preview": {
+          "name": "Gemini 3 Flash Preview (Gemini CLI)",
+          "limit": { "context": 1048576, "output": 65536 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        },
+        "gemini-3-pro-preview": {
+          "name": "Gemini 3 Pro Preview (Gemini CLI)",
+          "limit": { "context": 1048576, "output": 65535 },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        }
+      }
+    },
+    "cli-proxy-api": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "CLI Proxy API",
+      "options": {
+        "baseURL": "https://ai-proxy.thnkandgrow.com/v1",
+        "apiKey": "opencode_wI0WNjV3RTnqYepyJTGxJ7r9jAM2TcV"
+      },
+      "models": {
+        "qwen3-coder-plus": {
+          "name": "qwen3-coder-plus",
+          "capabilities": ["coding", "frontend", "backend", "reasoning"]
+        },
+        "qwen3-coder-flash": {
+          "name": "qwen3-coder-flash",
+          "capabilities": ["coding", "fast", "reasoning"]
+        },
+        "gemini-claude-sonnet-4-5": {
+          "name": "gemini-claude-sonnet-4-5"
+        },
+        "gemini-claude-sonnet-4-5-thinking": {
+          "name": "gemini-claude-sonnet-4-5-thinking"
+        },
+        "gemini-claude-opus-4-5-thinking": {
+          "name": "gemini-claude-opus-4-5-thinking"
+        },
+        "gemini-2.5-flash": {
+          "name": "gemini-2.5-flash"
+        },
+        "gemini-2.5-flash-lite": {
+          "name": "gemini-2.5-flash-lite"
+        },
+        "gemini-3-flash-preview": {
+          "name": "gemini-3-flash-preview"
+        },
+        "gemini-3-pro-preview": {
+          "name": "gemini-3-pro-preview"
+        },
+        "gpt-oss-120b-medium": {
+          "name": "gpt-oss-120b-medium",
+          "capabilities": ["coding", "reasoning"],
+          "context": 131072,
+          "speed": 500,
+          "pricing": {
+            "input": 0.15,
+            "output": 0.6
+          }
+        }
+      }
+    }
+  },
+  "plugin": ["opencode-antigravity-auth@latest", "oh-my-opencode"],
+  "mcp": {
+    "database-inspector": {
+      "type": "local",
+      "command": [
+        "npx",
+        "mcp-database-inspector@2.0.5",
+        "mysql://root:root@host.docker.internal:3306/steamtrade",
+        "mysql://root:root@host.docker.internal:3306/steam_price",
+        "mysql://root:root@host.docker.internal:3306/my_3k_blog"
+      ],
+      "enabled": true
+    },
+    "Sequential-Thinking": {
+      "type": "local",
+      "command": ["npx", "@modelcontextprotocol/server-sequential-thinking"],
+      "environment": {
+        "DISABLE_THOUGHT_LOGGING": ""
+      },
+      "enabled": true
+    },
+    "graphql-tools": {
+      "type": "local",
+      "command": [
+        "bun",
+        "x",
+        "kokorolx/graphql-inspector-mcp",
+        "--endpoint",
+        "http://host.docker.internal:5550/graphql"
+      ],
+      "enabled": true
+    }
+  }
+}

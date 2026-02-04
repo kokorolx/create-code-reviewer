@@ -1,0 +1,164 @@
+{
+  "version": "2.0.0",
+  "generated_at": "2026-01-27T03:24:43.000Z",
+  "tool_count": 53,
+  "categories": {
+    "browser-automation": {
+      "name": "Browser Automation",
+      "description": "Web page interaction, screenshots, DOM manipulation, navigation, and browser debugging via Chrome DevTools Protocol",
+      "keywords": ["screenshot", "click", "navigate", "page", "browser", "element", "form", "DOM", "hover", "drag", "console", "network", "performance"],
+      "tools": [
+        "MetaMCP_chrome-devtools__click",
+        "MetaMCP_chrome-devtools__close_page",
+        "MetaMCP_chrome-devtools__drag",
+        "MetaMCP_chrome-devtools__emulate",
+        "MetaMCP_chrome-devtools__evaluate_script",
+        "MetaMCP_chrome-devtools__fill",
+        "MetaMCP_chrome-devtools__fill_form",
+        "MetaMCP_chrome-devtools__get_console_message",
+        "MetaMCP_chrome-devtools__get_network_request",
+        "MetaMCP_chrome-devtools__handle_dialog",
+        "MetaMCP_chrome-devtools__hover",
+        "MetaMCP_chrome-devtools__list_console_messages",
+        "MetaMCP_chrome-devtools__list_network_requests",
+        "MetaMCP_chrome-devtools__list_pages",
+        "MetaMCP_chrome-devtools__navigate_page",
+        "MetaMCP_chrome-devtools__new_page",
+        "MetaMCP_chrome-devtools__performance_analyze_insight",
+        "MetaMCP_chrome-devtools__performance_start_trace",
+        "MetaMCP_chrome-devtools__performance_stop_trace",
+        "MetaMCP_chrome-devtools__press_key",
+        "MetaMCP_chrome-devtools__resize_page",
+        "MetaMCP_chrome-devtools__select_page",
+        "MetaMCP_chrome-devtools__take_screenshot",
+        "MetaMCP_chrome-devtools__take_snapshot",
+        "MetaMCP_chrome-devtools__upload_file",
+        "MetaMCP_chrome-devtools__wait_for"
+      ]
+    },
+    "version-control": {
+      "name": "Version Control",
+      "description": "Git operations, pull requests, issues, commits, branches, and code review on GitHub",
+      "keywords": ["PR", "pull request", "issue", "commit", "branch", "merge", "review", "git", "repository", "code", "GitHub"],
+      "tools": [
+        "MetaMCP_github-zengaming__create_branch",
+        "MetaMCP_github-zengaming__get_file_contents",
+        "MetaMCP_github-zengaming__get_issue",
+        "MetaMCP_github-zengaming__get_pull_request",
+        "MetaMCP_github-zengaming__get_pull_request_files",
+        "MetaMCP_github-zengaming__get_pull_request_reviews",
+        "MetaMCP_github-zengaming__get_pull_request_status",
+        "MetaMCP_github-zengaming__list_commits",
+        "MetaMCP_github-zengaming__list_issues",
+        "MetaMCP_github-zengaming__list_pull_requests",
+        "MetaMCP_github-zengaming__search_code",
+        "MetaMCP_github-zengaming__search_issues",
+        "MetaMCP_github-zengaming__search_repositories",
+        "MetaMCP_github-zengaming__search_users"
+      ]
+    },
+    "api-introspection": {
+      "name": "API Introspection",
+      "description": "GraphQL schema introspection, query/mutation discovery, and type exploration",
+      "keywords": ["schema", "query", "mutation", "GraphQL", "type", "introspection", "API", "field"],
+      "tools": [
+        "MetaMCP_graphql-tools__filter_mutations",
+        "MetaMCP_graphql-tools__filter_queries",
+        "MetaMCP_graphql-tools__filter_types",
+        "MetaMCP_graphql-tools__get_field_details",
+        "MetaMCP_graphql-tools__get_graphql_schema",
+        "MetaMCP_graphql-tools__get_type_details"
+      ]
+    },
+    "documentation": {
+      "name": "Documentation",
+      "description": "Library documentation lookup, API references, and code examples from Context7",
+      "keywords": ["docs", "documentation", "library", "API", "reference", "example", "usage", "tutorial"],
+      "tools": [
+        "MetaMCP_context7__query-docs",
+        "MetaMCP_context7__resolve-library-id",
+        "context7_query-docs",
+        "context7_resolve-library-id"
+      ]
+    },
+    "reasoning": {
+      "name": "Reasoning",
+      "description": "Complex multi-step reasoning, problem decomposition, and sequential analysis",
+      "keywords": ["think", "analyze", "complex", "multi-step", "reason", "problem-solving", "sequential"],
+      "tools": [
+        "MetaMCP_Sequential-Thinking__sequentialthinking"
+      ]
+    },
+    "web-search": {
+      "name": "Web Search",
+      "description": "Real-time web search and content retrieval using Exa AI",
+      "keywords": ["search", "web", "internet", "find", "lookup", "research"],
+      "tools": [
+        "websearch_web_search_exa"
+      ]
+    },
+    "code-search": {
+      "name": "Code Search",
+      "description": "Search for code patterns across public GitHub repositories",
+      "keywords": ["code", "search", "pattern", "example", "implementation", "GitHub", "grep"],
+      "tools": [
+        "grep_app_searchGitHub"
+      ]
+    }
+  },
+  "tools": {
+    "MetaMCP_chrome-devtools__click": {"category": "browser-automation", "description": "Clicks on the provided element"},
+    "MetaMCP_chrome-devtools__close_page": {"category": "browser-automation", "description": "Closes the page by its index"},
+    "MetaMCP_chrome-devtools__drag": {"category": "browser-automation", "description": "Drag an element onto another element"},
+    "MetaMCP_chrome-devtools__emulate": {"category": "browser-automation", "description": "Emulates various features on the selected page"},
+    "MetaMCP_chrome-devtools__evaluate_script": {"category": "browser-automation", "description": "Evaluate a JavaScript function inside the currently selected page"},
+    "MetaMCP_chrome-devtools__fill": {"category": "browser-automation", "description": "Type text into an input, text area or select an option"},
+    "MetaMCP_chrome-devtools__fill_form": {"category": "browser-automation", "description": "Fill out multiple form elements at once"},
+    "MetaMCP_chrome-devtools__get_console_message": {"category": "browser-automation", "description": "Gets a console message by its ID"},
+    "MetaMCP_chrome-devtools__get_network_request": {"category": "browser-automation", "description": "Gets a network request by an optional reqid"},
+    "MetaMCP_chrome-devtools__handle_dialog": {"category": "browser-automation", "description": "Handle browser dialog (accept/dismiss)"},
+    "MetaMCP_chrome-devtools__hover": {"category": "browser-automation", "description": "Hover over the provided element"},
+    "MetaMCP_chrome-devtools__list_console_messages": {"category": "browser-automation", "description": "List all console messages for the currently selected page"},
+    "MetaMCP_chrome-devtools__list_network_requests": {"category": "browser-automation", "description": "List all requests for the currently selected page"},
+    "MetaMCP_chrome-devtools__list_pages": {"category": "browser-automation", "description": "Get a list of pages open in the browser"},
+    "MetaMCP_chrome-devtools__navigate_page": {"category": "browser-automation", "description": "Navigates the currently selected page to a URL"},
+    "MetaMCP_chrome-devtools__new_page": {"category": "browser-automation", "description": "Creates a new page"},
+    "MetaMCP_chrome-devtools__performance_analyze_insight": {"category": "browser-automation", "description": "Provides detailed information on a specific Performance Insight"},
+    "MetaMCP_chrome-devtools__performance_start_trace": {"category": "browser-automation", "description": "Starts a performance trace recording"},
+    "MetaMCP_chrome-devtools__performance_stop_trace": {"category": "browser-automation", "description": "Stops the active performance trace recording"},
+    "MetaMCP_chrome-devtools__press_key": {"category": "browser-automation", "description": "Press a key or key combination"},
+    "MetaMCP_chrome-devtools__resize_page": {"category": "browser-automation", "description": "Resizes the selected page's window"},
+    "MetaMCP_chrome-devtools__select_page": {"category": "browser-automation", "description": "Select a page as a context for future tool calls"},
+    "MetaMCP_chrome-devtools__take_screenshot": {"category": "browser-automation", "description": "Take a screenshot of the page or element"},
+    "MetaMCP_chrome-devtools__take_snapshot": {"category": "browser-automation", "description": "Take a text snapshot of the currently selected page based on a11y tree"},
+    "MetaMCP_chrome-devtools__upload_file": {"category": "browser-automation", "description": "Upload a file through a provided element"},
+    "MetaMCP_chrome-devtools__wait_for": {"category": "browser-automation", "description": "Wait for the specified text to appear on the selected page"},
+    "MetaMCP_github-zengaming__create_branch": {"category": "version-control", "description": "Create a new branch in a GitHub repository"},
+    "MetaMCP_github-zengaming__get_file_contents": {"category": "version-control", "description": "Get the contents of a file or directory from a GitHub repository"},
+    "MetaMCP_github-zengaming__get_issue": {"category": "version-control", "description": "Get details of a specific issue in a GitHub repository"},
+    "MetaMCP_github-zengaming__get_pull_request": {"category": "version-control", "description": "Get details of a specific pull request"},
+    "MetaMCP_github-zengaming__get_pull_request_files": {"category": "version-control", "description": "Get the list of files changed in a pull request"},
+    "MetaMCP_github-zengaming__get_pull_request_reviews": {"category": "version-control", "description": "Get the reviews on a pull request"},
+    "MetaMCP_github-zengaming__get_pull_request_status": {"category": "version-control", "description": "Get the combined status of all status checks for a pull request"},
+    "MetaMCP_github-zengaming__list_commits": {"category": "version-control", "description": "Get list of commits of a branch in a GitHub repository"},
+    "MetaMCP_github-zengaming__list_issues": {"category": "version-control", "description": "List issues in a GitHub repository with filtering options"},
+    "MetaMCP_github-zengaming__list_pull_requests": {"category": "version-control", "description": "List and filter repository pull requests"},
+    "MetaMCP_github-zengaming__search_code": {"category": "version-control", "description": "Search for code across GitHub repositories"},
+    "MetaMCP_github-zengaming__search_issues": {"category": "version-control", "description": "Search for issues and pull requests across GitHub repositories"},
+    "MetaMCP_github-zengaming__search_repositories": {"category": "version-control", "description": "Search for GitHub repositories"},
+    "MetaMCP_github-zengaming__search_users": {"category": "version-control", "description": "Search for users on GitHub"},
+    "MetaMCP_graphql-tools__filter_mutations": {"category": "api-introspection", "description": "Filter and list available GraphQL mutations"},
+    "MetaMCP_graphql-tools__filter_queries": {"category": "api-introspection", "description": "Filter and list available GraphQL queries"},
+    "MetaMCP_graphql-tools__filter_types": {"category": "api-introspection", "description": "Filter and list available GraphQL types"},
+    "MetaMCP_graphql-tools__get_field_details": {"category": "api-introspection", "description": "Get detailed information about a specific query or mutation field"},
+    "MetaMCP_graphql-tools__get_graphql_schema": {"category": "api-introspection", "description": "Get complete GraphQL schema introspection"},
+    "MetaMCP_graphql-tools__get_type_details": {"category": "api-introspection", "description": "Get detailed information about a specific GraphQL type"},
+    "MetaMCP_context7__query-docs": {"category": "documentation", "description": "Retrieves and queries up-to-date documentation and code examples"},
+    "MetaMCP_context7__resolve-library-id": {"category": "documentation", "description": "Resolves a package/product name to a Context7-compatible library ID"},
+    "context7_query-docs": {"category": "documentation", "description": "Retrieves and queries up-to-date documentation and code examples"},
+    "context7_resolve-library-id": {"category": "documentation", "description": "Resolves a package/product name to a Context7-compatible library ID"},
+    "MetaMCP_Sequential-Thinking__sequentialthinking": {"category": "reasoning", "description": "Dynamic and reflective problem-solving through sequential thoughts"},
+    "websearch_web_search_exa": {"category": "web-search", "description": "Search the web using Exa AI with real-time results"},
+    "grep_app_searchGitHub": {"category": "code-search", "description": "Find real-world code examples from public GitHub repositories"}
+  }
+}
